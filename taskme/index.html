@@ -506,6 +506,7 @@ Keep everyone on <em>track</em>.</h1>
       </div>
       <nav aria-label="Footer">
         <a href="./privacy/" data-privacy-link data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="./terms/" data-terms-link data-i18n="footer_terms">Terms of Use</a>
         <a href="mailto:gerbomind@gmail.com" data-i18n="footer_contact">Contact</a>
         <a href="mailto:gerbomind@gmail.com">gerbomind@gmail.com</a>
       </nav>
@@ -560,7 +561,7 @@ Keep everyone on <em>track</em>.</h1>
           dt_name: 'Lucía', dt_id: 'De · @lucia_m', dt_desc: 'Está en la tienda junto a la estación. El código es 4721.',
           due: 'Fecha límite', dt_due: '18 nov 2026, 19:00', dt_rel: 'dentro de 3 horas', dt_remind: 'Recordarme 15 minutos antes',
           created: 'Fecha de creación', dt_created: '18 nov 2026, 15:42', hold: 'Mantén pulsado para completar', reject: 'Rechazar tarea', n_due: 'La tarea vence pronto',
-          footer_by: 'TaskMe es una app de GerboMind.', footer_privacy: 'Política de privacidad', footer_contact: 'Contacto'
+          footer_by: 'TaskMe es una app de GerboMind.', footer_privacy: 'Política de privacidad', footer_terms: 'Condiciones de uso', footer_contact: 'Contacto'
         },
         zh: {
           _title: 'TaskMe · 所托有应，所念不忘',
@@ -604,7 +605,7 @@ Keep everyone on <em>track</em>.</h1>
           dt_name: '子涵', dt_id: '来自 · @zihan', dt_desc: '在车站旁边的驿站，取件码 4721。',
           due: '截止时间', dt_due: '2026年11月18日 19:00', dt_rel: '3小时后', dt_remind: '截止前 15 分钟提醒我',
           created: '创建时间', dt_created: '2026年11月18日 15:42', hold: '按住完成', reject: '拒绝任务', n_due: '任务即将截止',
-          footer_by: 'TaskMe 由 GerboMind 开发。', footer_privacy: '隐私政策', footer_contact: '联系我们'
+          footer_by: 'TaskMe 由 GerboMind 开发。', footer_privacy: '隐私政策', footer_terms: '使用条款', footer_contact: '联系我们'
         }
       };
 
@@ -632,6 +633,7 @@ Keep everyone on <em>track</em>.</h1>
           n.innerHTML = d[key] != null ? d[key] : en[key];
         });
         document.querySelectorAll('[data-privacy-link]').forEach(function (a) { a.href = './privacy/?lang=' + lang; });
+        document.querySelectorAll('[data-terms-link]').forEach(function (a) { a.href = './terms/?lang=' + lang; });
         document.querySelectorAll('[data-language]').forEach(function (b, i) {
           const on = b.dataset.language === lang;
           b.setAttribute('aria-pressed', String(on));

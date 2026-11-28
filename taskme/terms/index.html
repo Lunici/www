@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="The rules for using TaskMe: allowed content, reporting, enforcement and child safety.">
+  <title>Terms of Use · TaskMe</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #5a34cf;
+      --primary-pressed: #4526a8;
+      --on-surface: #1c1b1f;
+      --on-surface-variant: #49454f;
+      --muted: #79747e;
+      --outline: #e0e0e0;
+      --track: #f3f4f6;
+      --primary-container: #eeedfe;
+      --surface: #fff;
+      --card-radius: 20px;
+      --shadow-low: 0 2px 6px rgba(0, 0, 0, .12);
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--on-surface); background: var(--surface); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: var(--primary); font-weight: 500; text-decoration: none; }
+    a:hover { color: var(--primary-pressed); text-decoration: underline; text-underline-offset: .16em; }
+    .shell { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 36px; }
+    .brand-link { display: block; }
+    .brand { display: block; width: 132px; height: auto; }
+    .language-switch { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 999px; background: var(--track); }
+    .language-switch .thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-low); transform: translateX(calc(var(--index, 0) * 100%)); transition: transform .25s cubic-bezier(.4, 0, .2, 1); }
+    .language-switch button { position: relative; z-index: 1; min-width: 52px; border: 0; padding: 6px 12px; color: var(--on-surface-variant); background: transparent; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .language-switch button[aria-pressed="true"] { color: var(--on-surface); font-weight: 700; }
+    .eyebrow { color: var(--primary); font-size: 13px; font-weight: 700; }
+    h1 { margin: 4px 0 8px; font-size: 30px; font-weight: 700; line-height: 1.25; }
+    .lead { margin: 0 0 4px; color: var(--on-surface-variant); font-size: 15px; }
+    .updated { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+    .policy section { border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-low); }
+    .notice { margin: 0 0 20px; padding: 16px 20px; border-radius: var(--card-radius); background: var(--primary-container); }
+    .notice strong { display: block; margin-bottom: 4px; font-size: 16px; }
+    .notice p { margin: 0; color: var(--on-surface-variant); font-size: 15px; }
+    .policy { display: flex; flex-direction: column; gap: 16px; }
+    .policy section { padding: 18px 20px 6px; scroll-margin-top: 16px; }
+    h2 { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--outline); font-size: 17px; font-weight: 700; line-height: 1.4; }
+    p { margin: 0 0 12px; font-size: 15px; }
+    ul { margin: 0 0 12px; padding-left: 20px; font-size: 15px; }
+    li::marker { color: var(--primary); }
+    li + li { margin-top: 8px; }
+    .footer { margin-top: 32px; color: var(--muted); font-size: 12px; text-align: center; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .shell { padding: 16px 16px 48px; }
+      .topbar { padding-bottom: 28px; }
+      .brand { width: 116px; }
+      .language-switch button { min-width: 44px; padding: 5px 8px; font-size: 12px; }
+      .policy section { padding: 16px 16px 4px; }
+      .notice { padding: 14px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .language-switch .thumb { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand-link" href="../" data-home-link><img class="brand" src="./logo_text.svg" alt="TaskMe"></a>
+      <nav class="language-switch" aria-label="Terms language">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="es" aria-pressed="false">ES</button>
+        <button type="button" data-language="zh" aria-pressed="false">中文</button>
+      </nav>
+    </header>
+
+    <main id="content">
+      <article data-policy-language="en">
+        <div class="eyebrow">TaskMe · Rules</div>
+        <h1>Terms of Use</h1>
+        <p class="lead">These terms set the rules for using TaskMe, including what you may and may not send to other people.</p>
+        <p class="updated">Last updated: 28 November 2026</p>
+        <div class="notice"><strong>In short</strong><p>Be respectful. Don't send anything abusive, sexual, illegal or misleading. Report anything that breaks these rules from inside the app. We review reports and can remove content, warn or ban accounts. Any content that sexualises or exploits children leads to an immediate ban and a report to the authorities.</p></div>
+        <div class="policy">
+          <section><h2>1. Agreement</h2><p>TaskMe is operated by <strong data-controller-name></strong>, based in Spain ("we", "us"). By creating an account or continuing to use TaskMe, you agree to these Terms of Use and confirm that you have read our <a href="../privacy/" data-privacy-link>Privacy Policy</a>, which explains how we handle your data. If you do not agree, do not use TaskMe.</p></section>
+          <section><h2>2. Who can use TaskMe</h2><ul>
+            <li>You must be at least 16 years old.</li>
+            <li>You sign in with your own Google account. One account is for one person; do not share it or use someone else's.</li>
+            <li>You may not use TaskMe if we have previously banned you.</li>
+          </ul></section>
+          <section><h2>3. Your account and profile</h2><p>You are responsible for activity on your account. Your nickname and public ID are visible to other users, so they must not be offensive, misleading or impersonate another person or organisation. We may reset a nickname or public ID that breaks these terms.</p></section>
+          <section><h2>4. Content you send</h2><p>You are responsible for the tasks, descriptions and other content you send. The people you send them to can see them, and a task you exchanged stays in the other person's history even if you delete your account. You keep ownership of your content; you allow us to store, transmit and display it only as needed to operate TaskMe and to review reports. Please avoid putting sensitive information in tasks unless you really need to share it.</p></section>
+          <section><h2>5. What is not allowed</h2><p>You must not use TaskMe to create, send or encourage:</p><ul>
+            <li>harassment, bullying, threats, intimidation or hate against any person or group;</li>
+            <li>sexual or sexually suggestive content, or any content that sexualises, exploits or endangers minors (see section 6);</li>
+            <li>violent or graphic content, or content that promotes self-harm, suicide or dangerous activities;</li>
+            <li>illegal activity, including the sale of drugs, weapons or other regulated goods;</li>
+            <li>spam, scams, phishing, malicious links or unsolicited advertising;</li>
+            <li>impersonation of another person or organisation;</li>
+            <li>other people's private information, such as addresses, ID numbers or financial details, without their permission;</li>
+            <li>content that infringes the intellectual property or other rights of others.</li>
+          </ul><p>You also must not misuse the service: no automated access or scraping, no attempts to bypass rate limits, blocks or bans, no interfering with our systems, and no creating accounts to evade enforcement.</p></section>
+          <section id="en-child-safety"><h2>6. Child safety</h2><p>We have zero tolerance for child sexual abuse and exploitation (CSAE), including child sexual abuse material, grooming, sextortion and any content that sexualises minors. When we find such content, we remove it, permanently ban the accounts involved and report it to the competent authorities, such as law enforcement and the National Center for Missing &amp; Exploited Children (NCMEC), as required by law.</p><p>You can report it in the app or contact our child safety contact at <a href="mailto:" data-contact-email data-subject="TaskMe child safety report"></a>. If a child is in immediate danger, contact your local emergency services first.</p></section>
+          <section><h2>7. Reporting and blocking</h2><p>You can report a task, a friend or a friend request directly in the app and choose a reason. We review every report. We do not tell the reported person who made the report, and we email you the outcome. You can also block a user at any time; a blocked user can no longer find you or send you friend requests. You can manage blocked users in Settings → Friends.</p></section>
+          <section><h2>8. How we enforce these terms</h2><p>When content or an account breaks these terms, we may remove the task, reset the nickname and public ID, send a warning or permanently ban the account. Normally a first violation receives a warning and a repeated violation leads to a permanent ban, but serious violations, including anything covered by section 6 or credible threats of violence, lead to an immediate ban. We tell the affected user by email what was found and what action was taken.</p><p>A banned account can no longer sign in and its friend connections are removed. To prevent the same Google account from registering again, we keep a one-way hash of its Google account identifier, as described in the Privacy Policy. If you believe a decision is wrong, reply to the email you received or write to <a href="mailto:" data-contact-email data-subject="TaskMe appeal"></a>; we will review it again.</p></section>
+          <section><h2>9. The service</h2><p>TaskMe is currently free. We may introduce paid features in the future; they will be clearly marked and you will never be charged without agreeing first. We work to keep TaskMe available and reliable, but we cannot guarantee that it will be uninterrupted or error-free, that notifications will always arrive on time, or that the service will continue to exist in its current form. Do not rely on TaskMe as the only reminder for anything critical. We may change, suspend or discontinue features, and will give reasonable notice of significant changes where possible.</p></section>
+          <section><h2>10. Ending your use</h2><p>You can stop using TaskMe and delete your account at any time in Profile → Account → Delete account. What happens to your data is explained in the <a href="../privacy/#en-deletion" data-privacy-link>Privacy Policy</a>. We may suspend or end your access if you break these terms, as described in section 8.</p></section>
+          <section><h2>11. Liability</h2><p>To the extent permitted by law, we are not liable for indirect or consequential losses, or for content sent by other users. Nothing in these terms limits liability that cannot be limited by law, such as liability for wilful misconduct or gross negligence, or your rights as a consumer under mandatory law.</p></section>
+          <section><h2>12. Law and disputes</h2><p>These terms are governed by Spanish law. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live and may bring proceedings in the courts there.</p></section>
+          <section><h2>13. Changes and contact</h2><p>We may update these terms when TaskMe changes. We will update the date at the top and, for significant changes, notify you in the app or by email before they take effect. Questions: <a href="mailto:" data-contact-email data-subject="TaskMe Terms of Use"></a>.</p><p>These terms are available in English, Chinese and Spanish. If the versions differ, the English version prevails.</p></section>
+        </div>
+      </article>
+
+      <article data-policy-language="zh" lang="zh-CN" hidden>
+        <div class="eyebrow">TaskMe · 规则</div>
+        <h1>使用条款</h1>
+        <p class="lead">本条款规定了使用 TaskMe 的规则，包括你可以和不可以发送给他人的内容。</p>
+        <p class="updated">更新日期：2026 年 11 月 28 日</p>
+        <div class="notice"><strong>简要说明</strong><p>请互相尊重。不要发送辱骂、色情、违法或误导性的内容。看到违反规则的内容，请在 App 内举报。我们会审核举报，并可能删除内容、警告或封禁账户。任何对儿童进行性化或剥削的内容，都会导致账户被立即封禁，并被报告给有关部门。</p></div>
+        <div class="policy">
+          <section><h2>1. 条款的接受</h2><p>TaskMe 由位于西班牙的 <strong data-controller-name></strong> 运营（下称"我们"）。创建账户或继续使用 TaskMe，即表示你同意本使用条款，并确认已阅读说明我们如何处理你的数据的<a href="../privacy/" data-privacy-link>隐私政策</a>。如不同意，请不要使用 TaskMe。</p></section>
+          <section><h2>2. 使用资格</h2><ul>
+            <li>你必须年满 16 周岁。</li>
+            <li>你需要使用自己的 Google 账户登录。一个账户只供一人使用，不要与他人共用，也不要使用别人的账户。</li>
+            <li>曾被我们封禁的用户不得再使用 TaskMe。</li>
+          </ul></section>
+          <section><h2>3. 账户和资料</h2><p>你需要对自己账户内的行为负责。你的昵称和 public ID 对其他用户可见，因此不得具有冒犯性、误导性，也不得冒充其他个人或组织。对于违反本条款的昵称或 public ID，我们可以将其重置。</p></section>
+          <section><h2>4. 你发送的内容</h2><p>你需要对自己发送的任务、说明及其他内容负责。收到任务的人可以看到这些内容；即使你删除账户，与他人往来的任务仍会保留在对方的历史记录中。内容的所有权仍归你所有；你允许我们仅在运营 TaskMe 和审核举报所需的范围内存储、传输和显示这些内容。除非确有必要，请不要在任务中填写敏感信息。</p></section>
+          <section><h2>5. 禁止的行为和内容</h2><p>你不得使用 TaskMe 创建、发送或鼓励以下内容：</p><ul>
+            <li>针对任何个人或群体的骚扰、欺凌、威胁、恐吓或仇恨内容；</li>
+            <li>色情或带有性暗示的内容，以及任何对未成年人进行性化、剥削或危害未成年人的内容（见第 6 条）；</li>
+            <li>暴力或血腥内容，或宣扬自残、自杀及危险行为的内容；</li>
+            <li>违法活动，包括买卖毒品、武器或其他受管制物品；</li>
+            <li>垃圾信息、诈骗、钓鱼、恶意链接或未经请求的广告；</li>
+            <li>冒充他人或其他组织；</li>
+            <li>未经他人同意公开其私人信息，例如住址、证件号码或财务信息；</li>
+            <li>侵犯他人知识产权或其他权利的内容。</li>
+          </ul><p>你也不得滥用服务：不得使用自动化方式访问或抓取数据，不得试图绕过频率限制、拉黑或封禁，不得干扰我们的系统，也不得通过注册新账户来逃避处罚。</p></section>
+          <section id="zh-child-safety"><h2>6. 儿童安全</h2><p>我们对儿童性虐待和性剥削（CSAE）零容忍，包括儿童性虐待材料、诱骗儿童（grooming）、性勒索，以及任何对未成年人进行性化的内容。一经发现，我们会删除相关内容，永久封禁涉及的账户，并依法向有关部门报告，例如执法机关和美国国家失踪与受剥削儿童中心（NCMEC）。</p><p>你可以在 App 内举报，也可以联系我们的儿童安全联系人：<a href="mailto:" data-contact-email data-subject="TaskMe child safety report"></a>。如果儿童正面临紧急危险，请先联系当地的紧急服务。</p></section>
+          <section><h2>7. 举报和拉黑</h2><p>你可以直接在 App 内举报任务、好友或好友请求，并选择举报原因。我们会审核每一条举报，不会告诉被举报人是谁举报的，并会通过邮件告知你处理结果。你也可以随时拉黑某个用户；被拉黑的用户将无法再找到你或向你发送好友请求。你可以在"设置 → 好友"中管理拉黑名单。</p></section>
+          <section><h2>8. 违规处理</h2><p>当内容或账户违反本条款时，我们可能删除相关任务、重置昵称和 public ID、发出警告或永久封禁账户。通常，首次违规会收到警告，再次违规将被永久封禁；但严重违规，包括第 6 条涉及的任何内容或可信的暴力威胁，会被立即封禁。我们会通过邮件告知受影响的用户发现了什么问题以及采取了什么措施。</p><p>被封禁的账户无法再登录，其好友关系也会被移除。为防止同一 Google 账户再次注册，我们会按隐私政策所述，保留该 Google 账户标识的单向哈希值。如果你认为处理有误，请直接回复收到的邮件，或写信至 <a href="mailto:" data-contact-email data-subject="TaskMe appeal"></a>，我们会重新审核。</p></section>
+          <section><h2>9. 服务说明</h2><p>TaskMe 目前免费。将来我们可能推出付费功能，付费功能会有明确标识，未经你同意绝不会向你收费。我们会尽力保持 TaskMe 稳定可用，但无法保证服务不中断、没有错误、通知总能准时送达，也无法保证服务会一直以目前的形式存在。请不要把 TaskMe 作为重要事项的唯一提醒。我们可能修改、暂停或停止某些功能；对于重大变更，我们会尽可能提前合理告知。</p></section>
+          <section><h2>10. 停止使用</h2><p>你可以随时停止使用 TaskMe，并在"个人资料 → 账户 → 删除账户"中删除账户。删除后你的数据如何处理，请见<a href="../privacy/#zh-deletion" data-privacy-link>隐私政策</a>。如果你违反本条款，我们可以按第 8 条暂停或终止你的使用。</p></section>
+          <section><h2>11. 责任限制</h2><p>在法律允许的范围内，我们不对间接或附带损失负责，也不对其他用户发送的内容负责。本条款不限制依法不得限制的责任，例如故意或重大过失造成的责任，也不影响你作为消费者依据强制性法律享有的权利。</p></section>
+          <section><h2>12. 适用法律和争议</h2><p>本条款适用西班牙法律。如果你是消费者，你仍受你居住国强制性法律的保护，并可以在当地法院提起诉讼。</p></section>
+          <section><h2>13. 条款变更和联系方式</h2><p>TaskMe 发生变化时，我们可能更新本条款，并会更新顶部的日期；如有重大变更，我们会在生效前通过 App 或邮件通知你。如有疑问，请联系 <a href="mailto:" data-contact-email data-subject="TaskMe Terms of Use"></a>。</p><p>本条款提供英文、中文和西班牙文版本。如各版本之间存在差异，以英文版本为准。</p></section>
+        </div>
+      </article>
+
+      <article data-policy-language="es" lang="es" hidden>
+        <div class="eyebrow">TaskMe · Normas</div>
+        <h1>Condiciones de uso</h1>
+        <p class="lead">Estas condiciones establecen las normas para usar TaskMe, incluido lo que puedes y no puedes enviar a otras personas.</p>
+        <p class="updated">Última actualización: 28 de noviembre de 2026</p>
+        <div class="notice"><strong>En resumen</strong><p>Sé respetuoso. No envíes nada ofensivo, sexual, ilegal o engañoso. Denuncia desde la app cualquier contenido que incumpla estas normas. Revisamos las denuncias y podemos eliminar contenido, advertir o suspender cuentas. Cualquier contenido que sexualice o explote a menores supone la suspensión inmediata de la cuenta y una denuncia ante las autoridades.</p></div>
+        <div class="policy">
+          <section><h2>1. Aceptación</h2><p>TaskMe está gestionada por <strong data-controller-name></strong>, con sede en España («nosotros»). Al crear una cuenta o seguir usando TaskMe, aceptas estas Condiciones de uso y confirmas que has leído nuestra <a href="../privacy/" data-privacy-link>Política de privacidad</a>, que explica cómo tratamos tus datos. Si no estás de acuerdo, no uses TaskMe.</p></section>
+          <section><h2>2. Quién puede usar TaskMe</h2><ul>
+            <li>Debes tener al menos 16 años.</li>
+            <li>Inicias sesión con tu propia cuenta de Google. Cada cuenta es para una sola persona; no la compartas ni uses la de otra persona.</li>
+            <li>No puedes usar TaskMe si te hemos suspendido anteriormente.</li>
+          </ul></section>
+          <section><h2>3. Tu cuenta y tu perfil</h2><p>Eres responsable de la actividad de tu cuenta. Tu nombre de usuario y tu ID público son visibles para otros usuarios, por lo que no pueden ser ofensivos ni engañosos, ni suplantar a otra persona u organización. Podemos restablecer un nombre de usuario o un ID público que incumpla estas condiciones.</p></section>
+          <section><h2>4. El contenido que envías</h2><p>Eres responsable de las tareas, descripciones y demás contenido que envías. Las personas a quienes se lo envías pueden verlo, y una tarea intercambiada se mantiene en el historial de la otra persona aunque elimines tu cuenta. El contenido sigue siendo tuyo; nos permites almacenarlo, transmitirlo y mostrarlo solo en la medida necesaria para gestionar TaskMe y revisar denuncias. Evita incluir información sensible en las tareas salvo que sea realmente necesario.</p></section>
+          <section><h2>5. Qué no está permitido</h2><p>No puedes usar TaskMe para crear, enviar o fomentar:</p><ul>
+            <li>acoso, intimidación, amenazas u odio contra cualquier persona o grupo;</li>
+            <li>contenido sexual o sexualmente sugerente, o cualquier contenido que sexualice, explote o ponga en peligro a menores (ver apartado 6);</li>
+            <li>contenido violento o explícito, o que promueva las autolesiones, el suicidio o actividades peligrosas;</li>
+            <li>actividades ilegales, incluida la venta de drogas, armas u otros productos regulados;</li>
+            <li>spam, estafas, phishing, enlaces maliciosos o publicidad no solicitada;</li>
+            <li>la suplantación de otra persona u organización;</li>
+            <li>información privada de otras personas, como direcciones, números de documentos o datos financieros, sin su permiso;</li>
+            <li>contenido que vulnere la propiedad intelectual u otros derechos de terceros.</li>
+          </ul><p>Tampoco puedes hacer un uso indebido del servicio: nada de acceso automatizado o extracción de datos, intentos de saltarse los límites, bloqueos o suspensiones, interferencias con nuestros sistemas ni creación de cuentas para evitar sanciones.</p></section>
+          <section id="es-child-safety"><h2>6. Seguridad infantil</h2><p>Tenemos tolerancia cero con el abuso y la explotación sexual infantil (CSAE), incluido el material de abuso sexual infantil, el grooming, la sextorsión y cualquier contenido que sexualice a menores. Cuando detectamos este tipo de contenido, lo eliminamos, suspendemos de forma permanente las cuentas implicadas y lo denunciamos ante las autoridades competentes, como las fuerzas de seguridad y el National Center for Missing &amp; Exploited Children (NCMEC), según exija la ley.</p><p>Puedes denunciarlo en la app o escribir a nuestro contacto de seguridad infantil: <a href="mailto:" data-contact-email data-subject="TaskMe child safety report"></a>. Si un menor está en peligro inmediato, contacta primero con los servicios de emergencia locales.</p></section>
+          <section><h2>7. Denuncias y bloqueos</h2><p>Puedes denunciar una tarea, un amigo o una solicitud de amistad directamente en la app y elegir el motivo. Revisamos todas las denuncias. No le decimos a la persona denunciada quién la ha denunciado, y te informamos del resultado por correo electrónico. También puedes bloquear a un usuario en cualquier momento; un usuario bloqueado ya no puede encontrarte ni enviarte solicitudes de amistad. Puedes gestionar los usuarios bloqueados en Ajustes → Amigos.</p></section>
+          <section><h2>8. Cómo aplicamos estas condiciones</h2><p>Cuando un contenido o una cuenta incumple estas condiciones, podemos eliminar la tarea, restablecer el nombre de usuario y el ID público, enviar una advertencia o suspender la cuenta de forma permanente. Normalmente, un primer incumplimiento recibe una advertencia y uno repetido conlleva la suspensión permanente, pero los incumplimientos graves, incluido cualquier caso del apartado 6 o amenazas creíbles de violencia, conllevan la suspensión inmediata. Informamos por correo electrónico al usuario afectado de lo que hemos encontrado y de las medidas adoptadas.</p><p>Una cuenta suspendida ya no puede iniciar sesión y se eliminan sus conexiones de amistad. Para impedir que la misma cuenta de Google vuelva a registrarse, conservamos un hash unidireccional de su identificador de Google, como se describe en la Política de privacidad. Si crees que una decisión es incorrecta, responde al correo que recibiste o escribe a <a href="mailto:" data-contact-email data-subject="TaskMe appeal"></a>; volveremos a revisarla.</p></section>
+          <section><h2>9. El servicio</h2><p>TaskMe es gratuita por ahora. Es posible que en el futuro incorporemos funciones de pago; estarán claramente indicadas y nunca se te cobrará nada sin tu consentimiento previo. Trabajamos para que TaskMe esté disponible y funcione bien, pero no podemos garantizar que el servicio no tenga interrupciones ni errores, que las notificaciones lleguen siempre a tiempo ni que el servicio siga existiendo en su forma actual. No dependas de TaskMe como único recordatorio para algo importante. Podemos modificar, suspender o retirar funciones y, cuando sea posible, avisaremos con antelación razonable de los cambios importantes.</p></section>
+          <section><h2>10. Dejar de usar TaskMe</h2><p>Puedes dejar de usar TaskMe y eliminar tu cuenta en cualquier momento en Perfil → Cuenta → Eliminar cuenta. Lo que ocurre con tus datos se explica en la <a href="../privacy/#es-deletion" data-privacy-link>Política de privacidad</a>. Podemos suspender o cancelar tu acceso si incumples estas condiciones, como se describe en el apartado 8.</p></section>
+          <section><h2>11. Responsabilidad</h2><p>En la medida en que lo permita la ley, no somos responsables de pérdidas indirectas o consecuentes ni del contenido enviado por otros usuarios. Nada de lo dispuesto en estas condiciones limita la responsabilidad que no puede limitarse por ley, como la derivada de dolo o culpa grave, ni tus derechos como consumidor reconocidos por normas imperativas.</p></section>
+          <section><h2>12. Ley aplicable y conflictos</h2><p>Estas condiciones se rigen por la ley española. Si eres consumidor, mantienes además la protección de las leyes imperativas del país en el que resides y puedes acudir a los tribunales de ese país.</p></section>
+          <section><h2>13. Cambios y contacto</h2><p>Podemos actualizar estas condiciones cuando TaskMe cambie. Actualizaremos la fecha que figura arriba y, en caso de cambios importantes, te avisaremos en la app o por correo electrónico antes de que entren en vigor. Para cualquier duda: <a href="mailto:" data-contact-email data-subject="TaskMe Terms of Use"></a>.</p><p>Estas condiciones están disponibles en inglés, chino y español. En caso de discrepancia entre las versiones, prevalecerá la versión en inglés.</p></section>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">© 2026 TaskMe</footer>
+  </div>
+  <script>
+    (function () {
+      // Update contact details here; every language and email link uses these values.
+      const privacyContact = {
+        name: 'HANG XING',
+        email: 'gerbomind@gmail.com'
+      };
+      document.querySelectorAll('[data-controller-name]').forEach(function (element) {
+        element.textContent = privacyContact.name;
+      });
+      document.querySelectorAll('[data-contact-email]').forEach(function (link) {
+        const subject = link.dataset.subject;
+        link.textContent = privacyContact.email;
+        link.href = 'mailto:' + privacyContact.email + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+      });
+      const languageSwitch = document.querySelector('.language-switch');
+      const supported = new Set(['en', 'zh', 'es']);
+      const requested = new URLSearchParams(location.search).get('lang');
+      const browser = (navigator.language || 'en').toLowerCase().split('-')[0];
+      const initial = supported.has(requested) ? requested : (supported.has(browser) ? browser : 'en');
+      function show(language) {
+        document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
+        document.title = ({ en: 'Terms of Use', zh: '使用条款', es: 'Condiciones de uso' })[language] + ' · TaskMe';
+        document.querySelectorAll('[data-home-link]').forEach(function (link) { link.href = '../?lang=' + language; });
+        document.querySelectorAll('[data-privacy-link]').forEach(function (link) {
+          const url = new URL(link.getAttribute('href'), location.href);
+          url.searchParams.set('lang', language);
+          link.href = url.pathname + url.search + url.hash;
+        });
+        document.querySelectorAll('[data-policy-language]').forEach(function (article) {
+          article.hidden = article.dataset.policyLanguage !== language;
+        });
+        document.querySelectorAll('[data-language]').forEach(function (button, index) {
+          const selected = button.dataset.language === language;
+          button.setAttribute('aria-pressed', String(selected));
+          if (selected) languageSwitch.style.setProperty('--index', index);
+        });
+      }
+      document.querySelectorAll('[data-language]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const language = button.dataset.language;
+          history.replaceState(null, '', location.pathname + '?lang=' + language + location.hash);
+          show(language);
+        });
+      });
+      show(initial);
+    }());
+  </script>
+</body>
+</html>
