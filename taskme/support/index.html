@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Get help with TaskMe: contact us, notifications, friends, reporting and account deletion.">
+  <title>Support · TaskMe</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fff;
+      --primary: #5a34cf;
+      --primary-pressed: #4526a8;
+      --on-surface: #1c1b1f;
+      --on-surface-variant: #49454f;
+      --muted: #79747e;
+      --outline: #e0e0e0;
+      --track: #f3f4f6;
+      --primary-container: #eeedfe;
+      --surface: #fff;
+      --thumb: #fff;
+      --card-radius: 20px;
+      --shadow-low: 0 2px 6px rgba(0, 0, 0, .12);
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121116;
+      --primary: #8b6cf0;
+      --primary-pressed: #a58cf5;
+      --on-surface: #ecebf0;
+      --on-surface-variant: #a9a7b1;
+      --muted: #8a8893;
+      --outline: #3a3941;
+      --track: #313038;
+      --primary-container: #2d2550;
+      --surface: #25242b;
+      --thumb: #45444d;
+      --shadow-low: 0 2px 6px rgba(0, 0, 0, .4);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--on-surface); background: var(--background); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: var(--primary); font-weight: 500; text-decoration: none; }
+    a:hover { color: var(--primary-pressed); text-decoration: underline; text-underline-offset: .16em; }
+    .shell { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 36px; }
+    .brand-link { display: block; }
+    .brand { display: block; width: 132px; height: auto; }
+    .segmented { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 999px; background: var(--track); }
+    .segmented .thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 999px; background: var(--thumb); box-shadow: var(--shadow-low); transform: translateX(calc(var(--index, 0) * 100%)); transition: transform .25s cubic-bezier(.4, 0, .2, 1); }
+    .segmented button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 28px; min-width: 52px; border: 0; padding: 0 12px; color: var(--on-surface-variant); background: transparent; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .segmented button[aria-pressed="true"] { color: var(--on-surface); font-weight: 700; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .theme-switch { grid-template-columns: repeat(2, 1fr); }
+    .theme-switch .thumb { width: calc((100% - 6px) / 2); }
+    .theme-switch button { min-width: 40px; }
+    .theme-switch svg { width: 16px; height: 16px; fill: currentColor; }
+    .eyebrow { color: var(--primary); font-size: 13px; font-weight: 700; }
+    h1 { margin: 4px 0 8px; font-size: 30px; font-weight: 700; line-height: 1.25; }
+    .lead { margin: 0 0 4px; color: var(--on-surface-variant); font-size: 15px; }
+    .updated { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+    .policy section { border-radius: var(--card-radius); background: var(--surface); box-shadow: var(--shadow-low); }
+    .contact { margin: 24px 0 20px; padding: 18px 20px 20px; border-radius: var(--card-radius); background: var(--primary-container); }
+    .contact strong { display: block; margin-bottom: 4px; font-size: 16px; }
+    .contact p { color: var(--on-surface-variant); }
+    .contact-button { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; color: #fff; background: var(--primary); }
+    .contact-button:hover { color: #fff; background: var(--primary-pressed); text-decoration: none; }
+    :root[data-theme="dark"] .contact-button, :root[data-theme="dark"] .contact-button:hover { color: #121116; }
+    .policy { display: flex; flex-direction: column; gap: 16px; }
+    .policy section { padding: 18px 20px 6px; scroll-margin-top: 16px; }
+    h2 { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--outline); font-size: 17px; font-weight: 700; line-height: 1.4; }
+    p { margin: 0 0 12px; font-size: 15px; }
+    ul { margin: 0 0 12px; padding-left: 20px; font-size: 15px; }
+    li::marker { color: var(--primary); }
+    li + li { margin-top: 8px; }
+    .footer { margin-top: 32px; color: var(--muted); font-size: 12px; text-align: center; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .shell { padding: 16px 16px 48px; }
+      .topbar { padding-bottom: 28px; }
+      .brand { width: 104px; }
+      .segmented button { height: 26px; min-width: 44px; padding: 0 8px; font-size: 12px; }
+      .theme-switch button { min-width: 34px; }
+      .policy section { padding: 16px 16px 4px; }
+      }
+    @media (prefers-reduced-motion: reduce) {
+      .segmented .thumb { transition: none; }
+    }
+  </style>
+  <script>
+    (function () {
+      const choices = ['light', 'dark'];
+      const systemDark = matchMedia('(prefers-color-scheme: dark)');
+      let stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (error) {}
+      const requested = new URLSearchParams(location.search).get('theme');
+      let choice = [requested, stored].find(function (value) { return choices.includes(value); }) || null;
+      function apply() {
+        const dark = choice ? choice === 'dark' : systemDark.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      }
+      systemDark.addEventListener('change', function () {
+        if (!choice) apply();
+      });
+      apply();
+      window.setThemeChoice = function (value) {
+        choice = value;
+        try { localStorage.setItem('theme', value); } catch (error) {}
+        apply();
+      };
+    }());
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand-link" href="../" data-home-link><img class="brand" src="./logo_text.svg" alt="TaskMe"></a>
+      <div class="controls">
+        <nav class="segmented theme-switch" aria-label="Theme">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-theme-option="light" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></button>
+          <button type="button" data-theme-option="dark" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button>
+        </nav>
+        <nav class="segmented language-switch" aria-label="Support language">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="es" aria-pressed="false">ES</button>
+          <button type="button" data-language="zh" aria-pressed="false">中文</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <article data-policy-language="en">
+        <div class="eyebrow">TaskMe · Help</div>
+        <h1>Support</h1>
+        <p class="lead">Answers to common questions about TaskMe, and how to reach us when you need help.</p>
+        <div class="contact">
+          <strong>Contact us</strong>
+          <p>Write to us for questions, problems or feedback. We usually reply within a few days. To help us solve a problem faster, tell us your device model, system version and TaskMe version.</p>
+          <a class="contact-button" href="mailto:" data-contact-email data-subject="TaskMe support"></a>
+        </div>
+        <div class="policy">
+          <section><h2>How do I add a friend?</h2><p>Ask your friend for their public ID, search for it in the Friends screen and send a friend request. Once they accept, you can send each other tasks. Only people you accept can send you tasks.</p></section>
+          <section><h2>I'm not receiving notifications</h2><ul>
+            <li>Make sure notifications are allowed for TaskMe in your phone's settings.</li>
+            <li>On Android, turn off battery optimisation for TaskMe so the system doesn't delay its notifications.</li>
+            <li>Check that your phone is connected to the internet.</li>
+          </ul><p>If notifications still don't arrive, contact us and tell us when it happened.</p></section>
+          <section><h2>How do I report or block someone?</h2><p>Open the task, friend or friend request, tap the options button and choose Report or Block. We review every report and never tell the reported person who made it. You can manage blocked users in Settings → Friends. Read more in the <a href="../terms/" data-terms-link>Terms of Use</a>.</p></section>
+          <section><h2>How do I delete my account?</h2><p>In TaskMe, go to Profile → Account → Delete account. If you can't access the app, email <a href="mailto:" data-contact-email data-subject="TaskMe account deletion"></a> from the address linked to your account. The <a href="../privacy/#en-deletion" data-privacy-link>Privacy Policy</a> explains what deletion covers.</p></section>
+          <section><h2>I can't sign in</h2><p>TaskMe uses your Google account to sign in. Check your internet connection and try again. If your account was banned for breaking the Terms of Use, you received an email explaining why; reply to it if you believe the decision is wrong.</p></section>
+          <section><h2>Privacy and safety</h2><ul>
+            <li><a href="../privacy/" data-privacy-link>Privacy Policy</a></li>
+            <li><a href="../terms/" data-terms-link>Terms of Use</a></li>
+            <li><a href="../terms/#en-child-safety" data-terms-link>Child safety</a></li>
+          </ul></section>
+        </div>
+      </article>
+
+      <article data-policy-language="zh" lang="zh-CN" hidden>
+        <div class="eyebrow">TaskMe · 帮助</div>
+        <h1>支持</h1>
+        <p class="lead">TaskMe 常见问题的解答，以及需要帮助时如何联系我们。</p>
+        <div class="contact">
+          <strong>联系我们</strong>
+          <p>如有问题、故障或建议，欢迎写信给我们，我们通常会在几天内回复。为了更快解决问题，请告诉我们你的设备型号、系统版本和 TaskMe 版本。</p>
+          <a class="contact-button" href="mailto:" data-contact-email data-subject="TaskMe support"></a>
+        </div>
+        <div class="policy">
+          <section><h2>如何添加好友？</h2><p>向好友要到对方的 public ID，在"好友"页面搜索并发送好友请求。对方同意后，你们就可以互相发送任务。只有你同意的人才能给你发任务。</p></section>
+          <section><h2>收不到通知怎么办？</h2><ul>
+            <li>确认手机设置中已允许 TaskMe 发送通知。</li>
+            <li>在 Android 手机上，关闭 TaskMe 的电池优化，避免系统延迟通知。</li>
+            <li>确认手机已连接网络。</li>
+          </ul><p>如果仍然收不到通知，请联系我们，并告诉我们问题发生的时间。</p></section>
+          <section><h2>如何举报或拉黑他人？</h2><p>打开相应的任务、好友或好友请求，点击选项按钮，选择"举报"或"拉黑"。我们会审核每一条举报，并且不会告诉被举报人是谁举报的。你可以在"设置 → 好友"中管理拉黑名单。详情请见<a href="../terms/" data-terms-link>使用条款</a>。</p></section>
+          <section><h2>如何删除账户？</h2><p>在 TaskMe 中进入"个人资料 → 账户 → 删除账户"。如果无法使用 App，请用账户绑定的邮箱写信至 <a href="mailto:" data-contact-email data-subject="TaskMe account deletion"></a>。删除账户后数据如何处理，请见<a href="../privacy/#zh-deletion" data-privacy-link>隐私政策</a>。</p></section>
+          <section><h2>无法登录怎么办？</h2><p>TaskMe 使用 Google 账户登录。请检查网络连接后重试。如果你的账户因违反使用条款被封禁，你会收到一封说明原因的邮件；如果认为处理有误，请直接回复该邮件。</p></section>
+          <section><h2>隐私与安全</h2><ul>
+            <li><a href="../privacy/" data-privacy-link>隐私政策</a></li>
+            <li><a href="../terms/" data-terms-link>使用条款</a></li>
+            <li><a href="../terms/#zh-child-safety" data-terms-link>儿童安全</a></li>
+          </ul></section>
+        </div>
+      </article>
+
+      <article data-policy-language="es" lang="es" hidden>
+        <div class="eyebrow">TaskMe · Ayuda</div>
+        <h1>Soporte</h1>
+        <p class="lead">Respuestas a las preguntas más frecuentes sobre TaskMe y cómo contactar con nosotros cuando necesites ayuda.</p>
+        <div class="contact">
+          <strong>Contacta con nosotros</strong>
+          <p>Escríbenos si tienes dudas, problemas o sugerencias. Normalmente respondemos en unos días. Para ayudarte más rápido, indícanos el modelo de tu dispositivo, la versión del sistema y la versión de TaskMe.</p>
+          <a class="contact-button" href="mailto:" data-contact-email data-subject="TaskMe support"></a>
+        </div>
+        <div class="policy">
+          <section><h2>¿Cómo añado a un amigo?</h2><p>Pide a tu amigo su ID público, búscalo en la pantalla Amigos y envíale una solicitud de amistad. Cuando la acepte, podréis enviaros tareas. Solo las personas que aceptas pueden enviarte tareas.</p></section>
+          <section><h2>No recibo notificaciones</h2><ul>
+            <li>Comprueba que las notificaciones de TaskMe están permitidas en los ajustes del teléfono.</li>
+            <li>En Android, desactiva la optimización de batería para TaskMe para que el sistema no retrase sus notificaciones.</li>
+            <li>Comprueba que el teléfono tiene conexión a internet.</li>
+          </ul><p>Si las notificaciones siguen sin llegar, contacta con nosotros e indícanos cuándo ocurrió.</p></section>
+          <section><h2>¿Cómo denuncio o bloqueo a alguien?</h2><p>Abre la tarea, el amigo o la solicitud de amistad, toca el botón de opciones y elige Denunciar o Bloquear. Revisamos todas las denuncias y nunca le decimos a la persona denunciada quién la ha denunciado. Puedes gestionar los usuarios bloqueados en Ajustes → Amigos. Más información en las <a href="../terms/" data-terms-link>Condiciones de uso</a>.</p></section>
+          <section><h2>¿Cómo elimino mi cuenta?</h2><p>En TaskMe, ve a Perfil → Cuenta → Eliminar cuenta. Si no puedes acceder a la app, escribe a <a href="mailto:" data-contact-email data-subject="TaskMe account deletion"></a> desde la dirección vinculada a tu cuenta. La <a href="../privacy/#es-deletion" data-privacy-link>Política de privacidad</a> explica qué datos se eliminan.</p></section>
+          <section><h2>No puedo iniciar sesión</h2><p>TaskMe usa tu cuenta de Google para iniciar sesión. Comprueba tu conexión a internet y vuelve a intentarlo. Si tu cuenta ha sido suspendida por incumplir las Condiciones de uso, habrás recibido un correo explicando el motivo; respóndelo si crees que la decisión es incorrecta.</p></section>
+          <section><h2>Privacidad y seguridad</h2><ul>
+            <li><a href="../privacy/" data-privacy-link>Política de privacidad</a></li>
+            <li><a href="../terms/" data-terms-link>Condiciones de uso</a></li>
+            <li><a href="../terms/#es-child-safety" data-terms-link>Seguridad infantil</a></li>
+          </ul></section>
+        </div>
+      </article>
+    </main>
+    <footer class="footer">© 2026 TaskMe</footer>
+  </div>
+  <script>
+    (function () {
+      // Update contact details here; every language and email link uses these values.
+      const supportContact = {
+        email: 'gerbomind@gmail.com'
+      };
+      document.querySelectorAll('[data-contact-email]').forEach(function (link) {
+        const subject = link.dataset.subject;
+        link.textContent = supportContact.email;
+        link.href = 'mailto:' + supportContact.email + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+      });
+      const languageSwitch = document.querySelector('.language-switch');
+      const themeSwitch = document.querySelector('.theme-switch');
+      const themeLabels = {
+        en: { light: 'Light', dark: 'Dark' },
+        zh: { light: '浅色', dark: '深色' },
+        es: { light: 'Claro', dark: 'Oscuro' }
+      };
+      function showTheme(choice) {
+        document.querySelectorAll('[data-theme-option]').forEach(function (button, index) {
+          const selected = button.dataset.themeOption === choice;
+          button.setAttribute('aria-pressed', String(selected));
+          if (selected) themeSwitch.style.setProperty('--index', index);
+        });
+      }
+      const supported = new Set(['en', 'zh', 'es']);
+      const requested = new URLSearchParams(location.search).get('lang');
+      const browser = (navigator.language || 'en').toLowerCase().split('-')[0];
+      const initial = supported.has(requested) ? requested : (supported.has(browser) ? browser : 'en');
+      function show(language) {
+        document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
+        document.title = ({ en: 'Support', zh: '支持', es: 'Soporte' })[language] + ' · TaskMe';
+        document.querySelectorAll('[data-theme-option]').forEach(function (button) {
+          const label = themeLabels[language][button.dataset.themeOption];
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        });
+        document.querySelectorAll('[data-home-link]').forEach(function (link) { link.href = '../?lang=' + language; });
+        document.querySelectorAll('[data-privacy-link], [data-terms-link]').forEach(function (link) {
+          const url = new URL(link.getAttribute('href'), location.href);
+          url.searchParams.set('lang', language);
+          const theme = new URLSearchParams(location.search).get('theme');
+          if (theme) url.searchParams.set('theme', theme); else url.searchParams.delete('theme');
+          link.href = url.pathname + url.search + url.hash;
+        });
+        document.querySelectorAll('[data-policy-language]').forEach(function (article) {
+          article.hidden = article.dataset.policyLanguage !== language;
+        });
+        document.querySelectorAll('[data-language]').forEach(function (button, index) {
+          const selected = button.dataset.language === language;
+          button.setAttribute('aria-pressed', String(selected));
+          if (selected) languageSwitch.style.setProperty('--index', index);
+        });
+      }
+      document.querySelectorAll('[data-language]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const language = button.dataset.language;
+          const params = new URLSearchParams(location.search);
+          params.set('lang', language);
+          history.replaceState(null, '', location.pathname + '?' + params + location.hash);
+          show(language);
+        });
+      });
+      document.querySelectorAll('[data-theme-option]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const choice = button.dataset.themeOption;
+          const params = new URLSearchParams(location.search);
+          params.set('theme', choice);
+          history.replaceState(null, '', location.pathname + '?' + params + location.hash);
+          window.setThemeChoice(choice);
+          showTheme(choice);
+          show(document.documentElement.lang === 'zh-CN' ? 'zh' : document.documentElement.lang);
+        });
+      });
+      showTheme(document.documentElement.dataset.theme);
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        showTheme(document.documentElement.dataset.theme);
+      });
+      show(initial);
+    }());
+  </script>
+</body>
+</html>
